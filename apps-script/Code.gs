@@ -17,7 +17,7 @@
 // The ID of the Drive folder that holds one subfolder per event.
 // It's the long string at the end of the folder's URL:
 //   https://drive.google.com/drive/folders/THIS_PART_IS_THE_ID
-const ROOT_FOLDER_ID = 'PASTE_YOUR_FOLDER_ID_HERE';
+const ROOT_FOLDER_ID = '1qYVY3svmZiq69lnA5lPg427QrIIk_F0Q';
 
 // The passcode is kept in Script Properties (Project Settings > Script
 // Properties) under the name PASSCODE, so it never lives in the code.
