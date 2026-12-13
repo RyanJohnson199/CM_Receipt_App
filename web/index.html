@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CM Receipts</title>
+  <meta name="theme-color" content="#1f5f8b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="CM Receipts">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>CM Receipts</h1>
+    <button id="settingsBtn" class="icon-btn" aria-label="Settings">⚙︎</button>
+  </header>
+
+  <main>
+    <!-- Event picker -->
+    <section class="card">
+      <label for="eventSelect" class="label">Current event</label>
+      <div class="row">
+        <select id="eventSelect"></select>
+        <button id="refreshEventsBtn" class="icon-btn small" aria-label="Refresh events">↻</button>
+      </div>
+      <p id="eventHint" class="hint"></p>
+    </section>
+
+    <!-- Capture -->
+    <section id="captureCard" class="card">
+      <label class="big-btn" for="cameraInput">📷 Take photo of receipt</label>
+      <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+      <label class="link-btn" for="libraryInput">or choose from Photos</label>
+      <input id="libraryInput" type="file" accept="image/*" hidden>
+    </section>
+
+    <!-- Review -->
+    <section id="reviewCard" class="card" hidden>
+      <div class="preview-wrap"><canvas id="preview"></canvas></div>
+      <div class="row tools">
+        <button id="rotateLeftBtn" class="tool-btn">⟲ Rotate</button>
+        <button id="rotateRightBtn" class="tool-btn">Rotate ⟳</button>
+        <label class="toggle"><input id="enhanceToggle" type="checkbox"> Enhance</label>
+      </div>
+      <label for="noteInput" class="label">Note (optional, e.g. store or purpose)</label>
+      <input id="noteInput" type="text" maxlength="60" placeholder="e.g. Costco – snacks" autocomplete="off">
+      <div class="row actions">
+        <button id="retakeBtn" class="secondary">Retake</button>
+        <button id="uploadBtn" class="primary">Upload PDF</button>
+      </div>
+    </section>
+
+    <!-- Status -->
+    <section class="card">
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <div id="queueBox" class="queue" hidden>
+        <span id="queueText"></span>
+        <button id="retryBtn" class="secondary small">Retry now</button>
+      </div>
+      <h2 class="label">Recent uploads (this phone)</h2>
+      <ul id="recentList" class="recent"></ul>
+    </section>
+  </main>
+
+  <!-- Settings -->
+  <dialog id="settingsDialog">
+    <form id="settingsForm" method="dialog">
+      <h2>Settings</h2>
+      <label class="label" for="nameInput">Your name</label>
+      <input id="nameInput" type="text" maxlength="40" required autocomplete="name">
+      <label class="label" for="passcodeInput">Passcode</label>
+      <input id="passcodeInput" type="password" required autocomplete="off">
+      <details>
+        <summary>Advanced</summary>
+        <label class="label" for="urlInput">Server URL</label>
+        <input id="urlInput" type="url" placeholder="https://script.google.com/macros/s/…/exec">
+      </details>
+      <p id="settingsError" class="error"></p>
+      <div class="row actions">
+        <button type="button" id="settingsCancel" class="secondary">Cancel</button>
+        <button type="submit" id="settingsSave" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="pdf.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+:root {
+  --brand: #1f5f8b;
+  --brand-dark: #174a6c;
+  --bg: #f2f4f7;
+  --card: #fff;
+  --text: #1c2430;
+  --muted: #6b7686;
+  --ok: #1d7a3e;
+  --error: #b3261e;
+  --border: #d7dde5;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(env(safe-area-inset-top) + 10px) 16px 10px;
+  background: var(--brand);
+  color: #fff;
+}
+.topbar h1 { margin: 0; font-size: 20px; font-weight: 600; }
+.topbar .icon-btn { color: #fff; background: transparent; font-size: 24px; }
+
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 12px 12px calc(env(safe-area-inset-bottom) + 24px);
+}
+
+.card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+}
+
+.label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  margin: 0 0 6px;
+}
+h2.label { margin-top: 16px; }
+
+.row { display: flex; gap: 8px; align-items: center; }
+
+select, input[type=text], input[type=password], input[type=url] {
+  width: 100%;
+  font-size: 17px; /* 16px+ stops iOS zooming in on focus */
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+}
+select { flex: 1; appearance: none; -webkit-appearance: none;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236b7686' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;
+  padding-right: 36px;
+}
+
+button, .big-btn {
+  font: inherit;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button:disabled { opacity: .5; }
+
+.icon-btn { background: var(--bg); color: var(--text); width: 44px; height: 44px; font-size: 20px; flex: none; }
+
+.big-btn {
+  display: block;
+  text-align: center;
+  background: var(--brand);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 28px 16px;
+}
+.big-btn:active { background: var(--brand-dark); }
+
+.link-btn {
+  display: block;
+  text-align: center;
+  color: var(--brand);
+  margin-top: 12px;
+  padding: 6px;
+  cursor: pointer;
+}
+
+.primary, .secondary { flex: 1; padding: 14px; font-size: 17px; font-weight: 600; }
+.primary { background: var(--brand); color: #fff; }
+.secondary { background: var(--bg); color: var(--text); }
+.small { flex: none; padding: 8px 12px; font-size: 15px; }
+
+.preview-wrap {
+  background: #e9edf2;
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+}
+#preview { max-width: 100%; max-height: 55vh; display: inline-block; }
+
+.tools { margin: 10px 0 14px; }
+.tool-btn { background: var(--bg); padding: 10px 12px; font-size: 15px; }
+.toggle { margin-left: auto; display: flex; gap: 6px; align-items: center; font-size: 15px; }
+.toggle input { width: 20px; height: 20px; }
+
+.actions { margin-top: 14px; }
+
+.hint { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+
+.status { min-height: 1.4em; font-weight: 500; }
+.status.ok { color: var(--ok); }
+.status.error { color: var(--error); }
+
+.queue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #fff4d6;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.recent { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.recent li { padding: 8px 0; border-top: 1px solid var(--bg); display: flex; flex-direction: column; }
+.recent li small { color: var(--muted); }
+.recent .muted { color: var(--muted); }
+
+dialog {
+  border: 0;
+  border-radius: 14px;
+  padding: 20px;
+  width: min(92vw, 420px);
+}
+dialog::backdrop { background: rgba(0, 0, 0, .4); }
+dialog h2 { margin: 0 0 14px; }
+dialog .label { margin-top: 12px; }
+dialog details { margin-top: 14px; color: var(--muted); }
+.error { color: var(--error); min-height: 1.2em; font-size: 14px; }
