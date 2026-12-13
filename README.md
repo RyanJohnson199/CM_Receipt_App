@@ -62,7 +62,7 @@ iPhone (web app on Home Screen)  ──photo → PDF──▶  Google Apps Scrip
 
 ### 3. Point the app at your backend
 
-Open [`web/config.js`](web/config.js) and paste the URL:
+Open [`docs/config.js`](web/config.js) and paste the URL:
 
 ```js
 window.CM_CONFIG = {
@@ -74,10 +74,10 @@ window.CM_CONFIG = {
 
 ### 4. Put the app online
 
-The `web/` folder needs to be on any HTTPS website. Two free options:
+The `docs/` folder needs to be on any HTTPS website. Two free options:
 
 - **Netlify Drop (easiest):** go to <https://app.netlify.com/drop>, make a free account, and drag the **`web`** folder onto the page. You get a link like `https://cm-receipts-123.netlify.app`. You can rename it in Site settings. To update, drag the folder again on the site's **Deploys** tab.
-- **GitHub Pages:** this repository is private, and Pages on a private repository needs a paid GitHub plan. On a free plan you'd have to make the repository public. Nothing secret is in the code, because the passcode lives in Apps Script. Then use **Settings → Pages**, deploy from the branch, and serve the `/web` folder (or move its files to the root or `/docs`).
+- **GitHub Pages:** this repository is private, and Pages on a private repository needs a paid GitHub plan. On a free plan you'd have to make the repository public. Nothing secret is in the code, because the passcode lives in Apps Script. Then use **Settings → Pages**, deploy from the branch, and serve the `/docs` folder (or move its files to the root or `/docs`).
 
 ### 5. Install on each iPhone
 
