@@ -1,9 +1,9 @@
 // Lets the app open with no signal. Always tries the network first so
 // updates show up right away, and falls back to the saved copy offline.
-const CACHE = 'cm-receipts-v1';
+const CACHE = 'cm-receipts-v2';
 const FILES = [
   './', 'index.html', 'style.css', 'app.js', 'pdf.js', 'config.js',
-  'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png',
+  'manifest.webmanifest', 'logo.png', 'icons/icon-180.png', 'icons/icon-192.png',
 ];
 
 self.addEventListener('install', (e) => {
