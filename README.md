@@ -19,8 +19,8 @@ iPhone (web app on Home Screen)  ──photo → PDF──▶  Google Apps Scrip
 
 | Path | What it is |
 |---|---|
-| `web/` | The app itself: a static website that installs to the iPhone Home Screen. |
-| `web/config.js` | The one setting you fill in: your Apps Script URL. |
+| `docs/` | The app itself: a static website that installs to the iPhone Home Screen. |
+| `docs/config.js` | The one setting you fill in: your Apps Script URL. |
 | `apps-script/Code.gs` | The backend you paste into Google Apps Script. |
 
 ---
