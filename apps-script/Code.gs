@@ -19,9 +19,6 @@
 //   https://drive.google.com/drive/folders/THIS_PART_IS_THE_ID
 const ROOT_FOLDER_ID = '1qYVY3svmZiq69lnA5lPg427QrIIk_F0Q';
 
-// The passcode is kept in Script Properties (Project Settings > Script
-// Properties) under the name PASSCODE, so it never lives in the code.
-
 const MAX_PDF_BYTES = 20 * 1024 * 1024;
 
 function doPost(e) {
